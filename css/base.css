@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Base: reset, type, shared controls, squircle plumbing
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; min-height: 100%; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--label);
+  font: 15px/1.4 var(--font);
+  font-weight: var(--w-regular);
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--t-med) var(--ease-out), color var(--t-med) var(--ease-out);
+}
+
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
+svg { display: block; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 10px; }
+
+/* ---------- Squircle plumbing (see js/squircle.js) ----------
+   .sq       → element gets an Apple continuous-corner clip-path, radius from --sq
+   .sq-line  → also draws its outline as an SVG stroke that follows the same curve */
+.sq { position: relative; border-radius: var(--sq, 20px); }
+.sq-stroke {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible; z-index: 2;
+}
+.sq-stroke path {
+  fill: none;
+  stroke: var(--line, transparent);
+  stroke-width: var(--line-w, 1);
+  stroke-dasharray: var(--dash, none);
+  transition: stroke var(--t-fast) var(--ease-out), stroke-width var(--t-fast) var(--ease-out);
+}
+.sq-line:focus-visible { outline: none; --line: var(--accent); --line-w: 3; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  height: 36px; padding: 0 16px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 14px; font-weight: var(--w-medium); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), filter var(--t-fast);
+}
+.btn:active { transform: scale(.96); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-plain { color: var(--accent); }
+.btn-plain:hover { background: var(--fill-2); }
+.btn-fill { background: var(--fill); }
+.btn-fill:hover { background: var(--fill); filter: brightness(1.1); }
+.btn-danger { color: var(--red); }
+.btn-danger:hover { background: color-mix(in srgb, var(--red) 10%, transparent); }
+
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center;
+  color: var(--label-2);
+  transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.icon-btn:hover { background: var(--fill-2); color: var(--label); }
+.icon-btn:active { transform: scale(.92); }
+
+/* ---------- Segmented control ---------- */
+.seg { position: relative; display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; height: 32px; }
+.seg button {
+  position: relative; z-index: 1; padding: 0 12px; border-radius: 7px;
+  font-size: 13px; font-weight: var(--w-medium); color: var(--label-2);
+  transition: color var(--t-fast);
+}
+.seg button[aria-pressed="true"] { color: var(--label); }
+.seg .thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 7px;
+  background: var(--seg-on); box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+  transition: transform var(--t-med) var(--ease-spring), width var(--t-med) var(--ease-out);
+}
+
+/* ---------- Error banner (only shows if something throws) ---------- */
+.err {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 50;
+  background: var(--red); color: #fff; border-radius: 12px; padding: 10px 16px; font-size: 13px;
+  max-width: min(640px, calc(100vw - 24px));
+}

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Home: header, stats, task grids
+   ========================================================================== */
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 40px 40px 64px; }
+
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.top h1 { flex: 1; margin: 0; font-size: 32px; font-weight: var(--w-semibold); letter-spacing: -.022em; line-height: 1.1; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-bottom: 40px; }
+.stat { --sq: var(--r-panel); background: var(--surface); padding: 16px 18px; }
+.stat b { display: block; font-size: 28px; font-weight: var(--w-semibold); letter-spacing: -.02em; line-height: 1.15; }
+.stat span { font-size: 13px; color: var(--label-2); }
+
+/* ---------- Section headers ---------- */
+.sec + .sec { margin-top: 32px; }
+.sec-head { display: flex; align-items: center; gap: 4px; margin: 0 0 12px -8px; }
+.sec-head h2 { margin: 0; font-size: 19px; font-weight: var(--w-semibold); letter-spacing: -.018em; }
+.sec-head .count { color: var(--label-2); font-size: 17px; margin-left: 6px; }
+.sec-head .spacer { flex: 1; }
+.chev { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--label-2); transition: background-color var(--t-fast), color var(--t-fast); }
+.chev:hover { background: var(--fill-2); color: var(--label); }
+.chev svg { transition: transform var(--t-med) var(--ease-spring); }
+.chev[aria-expanded="false"] svg { transform: rotate(-90deg); }
+
+/* ---------- Task cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wrap { padding: 24px 18px 48px; }
+  .stats { gap: 8px; }
+  .stat b { font-size: 22px; }
+  .top .seg { display: none; }
+}
+
+.card {
+  --sq: var(--r-card);
+  aspect-ratio: 1; padding: 18px;
+  display: flex; flex-direction: column; text-align: left;
+  background: var(--tc); color: var(--on-color);
+  transition: transform var(--t-med) var(--ease-spring), filter var(--t-fast);
+}
+.card:hover { transform: translateY(-3px); filter: brightness(1.04); }
+.card:active { transform: scale(.97); transition-duration: var(--t-fast); }
+.card .nm {
+  flex: 1; font-size: 16px; font-weight: var(--w-medium); line-height: 1.3; letter-spacing: -.012em;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.card .pc { font-size: 26px; font-weight: var(--w-semibold); letter-spacing: -.02em; line-height: 1; }
+.card .sub { font-size: 12.5px; opacity: .78; margin-top: 4px; }
+.card .bar { height: 4px; border-radius: 2px; margin-top: 12px; overflow: hidden; background: color-mix(in srgb, var(--on-color) 24%, transparent); }
+.card .bar i { display: block; height: 100%; border-radius: 2px; background: var(--on-color); }
+
+.card.done { background: var(--done-card); color: var(--done-ink); }
+.card.done .dot { position: absolute; top: 18px; right: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--tc); }
+.card.done .nm { padding-right: 16px; }
+
+.more-note { font-size: 13px; color: var(--label-2); margin: 10px 0 0; }
+
+.empty {
+  --sq: var(--r-card); --line: var(--separator); --dash: 6 6; --line-w: 1.5;
+  padding: 48px 24px; text-align: center; color: var(--label-2);
+}
+.empty b { display: block; color: var(--label); font-size: 17px; font-weight: var(--w-semibold); margin-bottom: 4px; }
+
+.history-btn {
+  --sq: var(--r-panel);
+  width: 100%; height: 52px; background: var(--surface); color: var(--accent);
+  font-weight: var(--w-medium); display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background-color var(--t-fast), transform var(--t-fast);
+}
+.history-btn:hover { background: var(--surface-2); }
+.history-btn:active { transform: scale(.99); }
+
+.foot { margin-top: 44px; font-size: 12px; color: var(--label-3); text-align: center; }

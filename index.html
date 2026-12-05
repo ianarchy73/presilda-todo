@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Presilda</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+  <!-- set the mode before first paint so there's no flash -->
+  <script src="js/theme-boot.js"></script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/task.css">
+  <link rel="stylesheet" href="css/sheet.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+
+  <!-- ============ HOME ============ -->
+  <main id="home" class="wrap">
+    <header class="top">
+      <h1>Presilda</h1>
+      <div class="seg" id="glassSeg" role="group" aria-label="Subtask style">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-glass="clear" aria-pressed="true">Clear</button>
+        <button type="button" data-glass="tinted" aria-pressed="false">Tinted</button>
+      </div>
+      <button type="button" class="icon-btn" id="modeBtn" aria-label="Toggle light and dark mode"></button>
+      <button type="button" class="btn btn-primary" id="addTaskBtn"><span data-icon="plus-sm"></span>Add task</button>
+    </header>
+
+    <div class="stats">
+      <div class="stat sq"><b id="sToday">0</b><span>Tasks done today</span></div>
+      <div class="stat sq"><b id="sWeek">0</b><span>Tasks done this week</span></div>
+      <div class="stat sq"><b id="sMonth">0</b><span>Tasks done this month</span></div>
+    </div>
+
+    <section class="sec" id="activeSec">
+      <div class="sec-head">
+        <button type="button" class="chev" id="activeChev" aria-expanded="true" aria-label="Collapse to one row"><span data-icon="chevron-down"></span></button>
+        <h2>In progress</h2><span class="count" id="activeCount"></span>
+      </div>
+      <div class="grid" id="activeGrid"></div>
+      <p class="more-note" id="activeMore" hidden></p>
+      <div class="empty sq sq-line" id="activeEmpty" hidden>
+        <b>Nothing in progress</b>Add a task, then list the steps that make it happen.
+      </div>
+    </section>
+
+    <section class="sec" id="doneSec" hidden>
+      <div class="sec-head">
+        <button type="button" class="chev" id="doneChev" aria-expanded="true" aria-label="Hide completed tasks"><span data-icon="chevron-down"></span></button>
+        <h2>Done</h2><span class="count" id="doneCount"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-plain" id="viewAllBtn">View history</button>
+      </div>
+      <div class="grid" id="doneGrid"></div>
+      <button type="button" class="history-btn sq" id="historyBtn" hidden>View history</button>
+    </section>
+
+    <p class="foot" id="storeNote"></p>
+  </main>
+
+  <!-- ============ TASK (mandala) ============ -->
+  <main id="task" hidden>
+    <div class="t-top">
+      <button type="button" class="back" id="backBtn"><span data-icon="chevron-left"></span>Presilda</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-primary" id="addStepBtn"><span data-icon="plus-sm"></span>Add subtask</button>
+    </div>
+    <div class="stage"><div class="mandala" id="mandala"></div></div>
+    <p class="legend">Hover a subtask to check it off · Double-click a subtask to edit or delete · Double-click the task to edit it</p>
+  </main>
+
+  <div id="sheetRoot"></div>
+  <div id="toastRoot"></div>
+
+  <!-- Plain scripts (no modules) so the app also runs when you double-click index.html -->
+  <script src="js/icons.js"></script>
+  <script src="js/squircle.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/task.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

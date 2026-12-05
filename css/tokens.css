@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Presilda — design tokens
+   Apple system type and colours, two modes (light / dark), no gradients.
+   ========================================================================== */
+
+:root {
+  /* San Francisco on Apple devices, the closest system face elsewhere. Never monospace. */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui,
+          "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Weights: Apple uses Semibold (600) for most emphasis, Bold is reserved. */
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  /* Apple continuous ("squircle") corners. js/squircle.js reads --sq on any .sq element. */
+  --r-core: 34px;
+  --r-card: 26px;
+  --r-petal: 24px;
+  --r-panel: 18px;
+  --r-sheet: 24px;
+  --r-control: 12px;
+  --smoothing: 0.6;          /* 0.6 = iOS corner smoothing */
+
+  --gap: 12px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --t-fast: 150ms;
+  --t-med: 280ms;
+  --t-slow: 460ms;
+
+  --on-color: #FFFFFF;       /* text on a task colour */
+}
+
+/* ---------- Dark ---------- */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #1C1C1E;
+  --surface: #2C2C2E;
+  --surface-2: #3A3A3C;
+  --sheet: #2C2C2E;
+  --label: #F5F5F7;
+  --label-2: rgba(235, 235, 245, .62);
+  --label-3: rgba(235, 235, 245, .32);
+  --separator: rgba(84, 84, 88, .6);
+  --fill: rgba(120, 120, 128, .24);
+  --fill-2: rgba(120, 120, 128, .16);
+  --accent: #0A84FF;
+  --red: #FF453A;
+  --done-card: #2C2C2E;
+  --done-ink: rgba(235, 235, 245, .55);
+  --done-check: #48484A;
+  --input: #1C1C1E;
+  --seg-on: #636366;
+
+  --glass: rgba(255, 255, 255, .055);
+  --glass-line: rgba(255, 255, 255, .13);
+  --tint: 20%;
+  --tint-line: 42%;
+  --scrim: rgba(0, 0, 0, .45);
+  --sheet-shadow: rgba(0, 0, 0, .55);
+}
+
+/* ---------- Light ---------- */
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #F2F2F7;
+  --sheet: #FFFFFF;
+  --label: #1D1D1F;
+  --label-2: rgba(60, 60, 67, .64);
+  --label-3: rgba(60, 60, 67, .3);
+  --separator: rgba(60, 60, 67, .18);
+  --fill: rgba(120, 120, 128, .14);
+  --fill-2: rgba(120, 120, 128, .08);
+  --accent: #007AFF;
+  --red: #FF3B30;
+  --done-card: #E5E5EA;
+  --done-ink: rgba(60, 60, 67, .6);
+  --done-check: #D1D1D6;
+  --input: #F2F2F7;
+  --seg-on: #FFFFFF;
+
+  --glass: rgba(255, 255, 255, .66);
+  --glass-line: rgba(0, 0, 0, .08);
+  --tint: 13%;
+  --tint-line: 32%;
+  --scrim: rgba(0, 0, 0, .25);
+  --sheet-shadow: rgba(0, 0, 0, .18);
+}
